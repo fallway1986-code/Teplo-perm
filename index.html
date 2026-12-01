@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кофейня «Тепло» — Пермь, ул. Николая Островского, 30</title>
+  <style>
+    :root {
+      --bg: #faf6f1;
+      --surface: #ffffff;
+      --border: #eadfd3;
+      --text: #2c221e;
+      --muted: #6e5d54;
+      --accent: #b86b35;
+      --accent-dark: #945224;
+      --tag-bg: #f3e8dc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(250, 246, 241, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; justify-content: space-between; align-items: center;
+      height: 64px;
+    }
+    .logo { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; color: var(--accent-dark); }
+    .nav-links { display: flex; gap: 20px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--accent); }
+
+    .hero {
+      padding: 56px 0 40px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--accent-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin-bottom: 26px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 13px 22px; border-radius: 12px; font-weight: 600; font-size: 0.95rem;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-outline { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+
+    .features {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px; margin: 20px 0 48px;
+    }
+    .feat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px;
+    }
+    .feat-card h3 { font-size: 1rem; margin-bottom: 4px; }
+    .feat-card p { font-size: 0.88rem; color: var(--muted); }
+
+    section { padding: 28px 0 44px; }
+    h2 { font-size: 1.65rem; margin-bottom: 20px; }
+
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .menu-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px;
+    }
+    .menu-card h3 {
+      font-size: 1.1rem; color: var(--accent-dark);
+      margin-bottom: 14px; padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .menu-item {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 12px; margin-bottom: 10px; font-size: 0.95rem;
+    }
+    .menu-item:last-child { margin-bottom: 0; }
+    .menu-item span.note { display: block; font-size: 0.8rem; color: var(--muted); }
+    .price { font-weight: 700; white-space: nowrap; color: var(--text); }
+
+    .contact-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 28px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px; align-items: center;
+    }
+    .info-line { margin-bottom: 12px; font-size: 0.96rem; }
+    .info-line strong { display: block; color: var(--muted); font-size: 0.82rem; text-transform: uppercase; }
+
+    footer {
+      text-align: center; padding: 24px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.85rem;
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">☕ Тепло</a>
+      <nav class="nav-links">
+        <a href="#about">О кофейне</a>
+        <a href="#menu">Меню</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">⭐ Рейтинг 4.8 • Пермь, Островского, 30</div>
+      <h1>Уютная кофейня со своей пекарней в центре Перми</h1>
+      <p>
+        Свежий кофе с 7:30 утра, авторские напитки, домашние десерты и завтраки. Альтернативное молоко уже входит в стоимость, а к нам всегда можно зайти с питомцем.
+      </p>
+      <div class="btn-row">
+        <a href="#menu" class="btn btn-primary">Посмотреть меню</a>
+        <a href="tel:+79097320883" class="btn btn-outline">Позвонить бариста</a>
+      </div>
+    </section>
+
+    <div class="features" id="about">
+      <div class="feat-card">
+        <h3>🥐 Своя пекарня</h3>
+        <p>Свежий лимонный пирог, брауни с сырным кремом, морковный торт и трубочки.</p>
+      </div>
+      <div class="feat-card">
+        <h3>🥛 Без доплат за молоко</h3>
+        <p>Альтернативное молоко уже включено в стоимость любого кофейного напитка.</p>
+      </div>
+      <div class="feat-card">
+        <h3>🐾 Dog-friendly</h3>
+        <p>У нас можно со всеми животными — заходите на утреннюю прогулку за стаканчиком кофе.</p>
+      </div>
+      <div class="feat-card">
+        <h3>🔌 Уютно поработать</h3>
+        <p>Спокойная музыка, зарядки для телефонов и вкусные каши на завтрак.</p>
+      </div>
+    </div>
+
+    <section id="menu">
+      <h2>Популярное из меню</h2>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <h3>Кофе и авторские напитки</h3>
+          <div class="menu-item">
+            <div>Латте <span class="note">400 мл • вкл. альт. молоко</span></div>
+            <div class="price">310 ₽</div>
+          </div>
+          <div class="menu-item">
+            <div>Кофейный урбеч с миндалем <span class="note">300 мл • фирменный</span></div>
+            <div class="price">380 ₽</div>
+          </div>
+          <div class="menu-item">
+            <div>Кофе по-турецки <span class="note">150 мл</span></div>
+            <div class="price">230 ₽</div>
+          </div>
+          <div class="menu-item">
+            <div>Цитрусовый раф / Фильтр-кофе <span class="note">сезонное зерно</span></div>
+            <div class="price">от 220 ₽</div>
+          </div>
+          <div class="menu-item">
+            <div>Цикорий / Горячий шоколад <span class="note">без кофеина</span></div>
+            <div class="price">от 200 ₽</div>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <h3>Выпечка, десерты и завтраки</h3>
+          <div class="menu-item">
+            <div>Лимонный пирог <span class="note">хит гостей • своя пекарня</span></div>
+            <div class="price">в наличии</div>
+          </div>
+          <div class="menu-item">
+            <div>Брауни с сырным кремом <span class="note">насыщенный шоколадный</span></div>
+            <div class="price">в наличии</div>
+          </div>
+          <div class="menu-item">
+            <div>Морковный торт и Муравейник <span class="note">домашний рецепт</span></div>
+            <div class="price">в наличии</div>
+          </div>
+          <div class="menu-item">
+            <div>Трубочки с вареной сгущенкой <span class="note">свежая выпечка</span></div>
+            <div class="price">в наличии</div>
+          </div>
+          <div class="menu-item">
+            <div>Молочная каша с ягодами <span class="note">сытный завтрак</span></div>
+            <div class="price">в наличии</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <h2>Ждем в гости</h2>
+      <div class="contact-card">
+        <div>
+          <div class="info-line">
+            <strong>Адрес</strong>
+            г. Пермь, ул. Николая Островского, 30 (1 этаж)
+          </div>
+          <div class="info-line">
+            <strong>Режим работы</strong>
+            Пн–Пт: 07:30 – 20:00<br />
+            Сб–Вс: 09:00 – 20:00
+          </div>
+          <div class="info-line">
+            <strong>Телефон</strong>
+            <a href="tel:+79097320883">+7 (909) 732-08-83</a>
+          </div>
+        </div>
+        <div>
+          <p style="color: var(--muted); margin-bottom: 16px;">
+            Заходите на чашку кофе с собой или оставайтесь позавтракать в уютном зале.
+          </p>
+          <div class="btn-row">
+            <a href="https://yandex.ru/maps/org/teplo/71061791946/" target="_blank" rel="noopener" class="btn btn-primary">
+              Открыть в Яндекс Картах
+            </a>
+            <a href="tel:+79097320883" class="btn btn-outline">
+              Позвонить
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Кофейня «Тепло» • Пермь, ул. Николая Островского, 30
+    </div>
+  </footer>
+</body>
+</html>
